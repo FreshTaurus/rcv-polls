@@ -1,15 +1,14 @@
 require("dotenv").config();
 const { Sequelize } = require("sequelize");
-const pg = require("pg");
+const path = require("path");
 
-// Feel free to rename the database to whatever you want!
-const dbName = "ttp_winter";
+// Use SQLite for local development
+const dbPath = process.env.DATABASE_URL || path.join(__dirname, "..", "database.sqlite");
 
-const db = new Sequelize(
-  process.env.DATABASE_URL || `postgres://localhost:5432/${dbName}`,
-  {
-    logging: false, // comment this line to enable SQL logging
-  }
-);
+const db = new Sequelize({
+  dialect: "sqlite",
+  storage: dbPath,
+  logging: false, // comment this line to enable SQL logging
+});
 
 module.exports = db;

@@ -30,6 +30,22 @@ const authenticateJWT = (req, res, next) => {
   });
 };
 
+// Optional authentication middleware (doesn't fail if no token)
+const optionalAuth = (req, res, next) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return next();
+  }
+
+  jwt.verify(token, JWT_SECRET, (err, user) => {
+    if (!err) {
+      req.user = user;
+    }
+    next();
+  });
+};
+
 // Auth0 authentication route
 router.post("/auth0", async (req, res) => {
   try {
@@ -222,4 +238,4 @@ router.get("/me", (req, res) => {
   });
 });
 
-module.exports = { router, authenticateJWT };
+module.exports = { router, authenticateJWT, optionalAuth };

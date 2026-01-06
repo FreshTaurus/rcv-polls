@@ -24,6 +24,7 @@
 .nav-links {
   display: flex;
   align-items: center;
+  gap: 1rem;
 }
 
 .auth-links {
@@ -38,6 +39,7 @@
   padding: 0.5rem 1rem;
   border-radius: 4px;
   transition: all 0.2s;
+  display: inline-block;
 }
 
 .nav-link:hover {
@@ -45,15 +47,10 @@
   background-color: #e9ecef;
 }
 
-.user-section {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.username {
+.nav-user {
   color: #666;
   font-weight: 500;
+  padding: 0.5rem 1rem;
 }
 
 .logout-btn {

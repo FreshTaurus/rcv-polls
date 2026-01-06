@@ -12,13 +12,10 @@ module.exports = {
   },
   devtool: "source-map",
   plugins: [
-    new webpack.EnvironmentPlugin({
-      NODE_ENV: "development",
-      API_URL: "http://localhost:8080",
-      SOCKETS_URL: "ws://localhost:8080",
-      REACT_APP_AUTH0_DOMAIN: "",
-      REACT_APP_AUTH0_CLIENT_ID: "",
-      REACT_APP_AUTH0_AUDIENCE: "",
+    new webpack.DefinePlugin({
+      "process.env.API_URL": JSON.stringify(process.env.API_URL || "http://localhost:8080"),
+      "process.env.SOCKETS_URL": JSON.stringify(process.env.SOCKETS_URL || "ws://localhost:8080"),
+      "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV || "development"),
     }),
   ],
   module: {
